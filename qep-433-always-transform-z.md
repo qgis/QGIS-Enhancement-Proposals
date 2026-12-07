@@ -35,9 +35,9 @@ What changes in the output, by source and destination CRS (measured with **Repro
 
 | | to: 2D CRS | to: 3D CRS | to: geocentric CRS |
 | --- | --- | --- | --- |
-| **from: 2D CRS, 2D geom** | no Z - correct | no Z - correct | no Z - correct |
+| **from: 2D CRS, 2D geom** | no Z - correct | no Z - correct | no Z - **wrong** ❌ |
 | **from: 2D CRS, 3D geom** | Z copied - correct | Z copied - correct | X/Y computed at height 0, Z copied - **wrong** ❌ |
-| **from: 3D CRS, 2D geom** | no Z - correct | no Z - correct | no Z - correct |
+| **from: 3D CRS, 2D geom** | no Z - correct | no Z - correct | no Z - **wrong** ❌ |
 | **from: 3D CRS, 3D geom** | Z copied - correct | Z copied - **wrong** ❌| X/Y computed at height 0, Z copied - **wrong** ❌ |
 | **from: geocentric CRS** | Z copied - **wrong** ❌ |  Z copied - **wrong** ❌ | no change |
 
@@ -45,9 +45,9 @@ What changes in the output, by source and destination CRS (measured with **Repro
 
 | | to: 2D CRS | to: 3D CRS | to: geocentric CRS |
 | --- | --- | --- | --- |
-| **from: 2D CRS, 2D geom** | no change | no change | no change |
+| **from: 2D CRS, 2D geom** | no change | no change | **changed** geometry promoted to 3D, Z assumed to be 0 at the start of the reprojection |
 | **from: 2D CRS, 3D geom** | no change | no change | **changed** - Z read as ellipsoidal height ⚠️ |
-| **from: 3D CRS, 2D geom** | no change | no change | no change |
+| **from: 3D CRS, 2D geom** | no change | no change | **changed** geometry promoted to 3D, Z assumed to be 0 at the start of the reprojection |
 | **from: 3D CRS, 3D geom** | no change | **changed** - Z converted to the destination vertical datum - correct ✅ | **changed** - X/Y/Z computed from the real height - correct ✅ |
 | **from: geocentric CRS** | **changed** - ellipsoidal height in Z - correct ✅ | **changed** - Z in the destination vertical datum - correct ✅ | no change |
 
