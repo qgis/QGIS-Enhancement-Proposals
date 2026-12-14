@@ -41,12 +41,18 @@ The Geopackage will contain the following tables:
 - `vertices`: a point layer representation of the `QgsGraphVertex` class, with
   attributes for the vertex ID
 - `edges`: a line representation of the `QgsGraphEdge` class, with
-  attributes for the `from` and `to` vertex IDs, columns for a distance cost
+  attributes for the `source` and `target` vertex IDs, columns for a distance cost
   and time cost (encapsulating the strategies exposed in the Processing algorithms),
   and columns for the source fid and source part ID (required for linking the edges
-  back to original features for attribute retrieval)
+  back to original features for attribute retrieval). This will be a line geometry table,
+  where the geometry corresponds to the actual line geometry of the edge. 
 - `network`: a full copy of the original input line network layer, so that we can link
   edges back to their original source data
+
+Future QGIS versions will always be able to read older precompiled graphs, but not
+(necessarily) the inverse. The network metadata table will be used to track the QGIS version
+which created the network, so future QGIS releases could potentially have special
+handling in place for older database formats.
 
 ### 2. `QgsPrecompiledGraphUtils`
 
@@ -95,22 +101,49 @@ parameters which directly impact the network creation. These are:
 The algorithm will output a GeoPackage containing the precompiled network, populated with corresponding
 metadata describing how the network was compiled.
 
+Additionally, an option will be added to the existing "Validate network" algorithm to export the results
+as a precompiled network (since this algorithm already does the work of noding and building a network
+as part of the validation)
+
 ### Network analysis tools
 
-New versions of all the existing network analysis algorithms will be added, for use with precompiled
-networks. Eg "Service area (from layer) (precompiled)", "Shortest path (point to layer) (precompiled)", etc.
+New versions of all the existing network analysis algorithms will be added, for use with existing networks.
+Eg "Service area (from layer) (existing network)", "Shortest path (point to layer) (existing network)", etc.
 
 (The "Validate network" algorithm is excluded here, as it is expected to be executed PRIOR to creating
-a compiled network)
+a compiled network).
 
-These algorithms will all expose a parameter for the input precompiled network, and will not have
-any of the network-specific parameters (i.e. those listed above for the "Create precompiled network"
-tool). 
+A new parameter type will be introduced for `QgsProcessingParameterNetworkSource`, which will be used
+in the new algorithms for specifying the source network. An accompanying widget wrapper will be introduced
+for this parameter type, initially allowing for selection of a precompiled network GeoPackage.
+
+These algorithms will not have any of the network-specific parameters (i.e. those listed above
+for the "Create precompiled network" tool). 
+
+While initially the `QgsProcessingParameterNetworkSource` will permit selection of precompiled
+network GeoPackages only, it is possible that this could be extended in future to allow selection
+of other existing networks. For instance, pgrouting tables or other topological data sources. At this
+stage the widget wrapper would be extended to permit selection of these sources, and the internals
+of the algorithms adjusted to account for different methods of building `QgsGraph`s from the selected
+source. This is all considered out-of-scope for the current project, but by hiding the details of
+loading existing networks to QgsGraph inside the private internals of the algorithm we will not
+run into stable API compatiblity issues if/when this work gets funded in future. (It is important
+to note that the algorithms will always use QgsGraph and the existing QgsGraphAnalyzer class for
+the actual algorithm logic, and eg would NOT rely on pgrouting routing functions.)
 
 On executing one of these algorithms, the `QgsPrecompiledGraphDirector` class will be used to
 load the precompiled network to a `QgsGraph`. This graph will then be **directly** manipulated to
 add the snapped additional tie points required for the algorithm. Lastly, this `QgsGraph` will be used
 to execute the analysis routine for the algorithm.
+
+## Relation to topology formats
+
+While out of scope for this project, it is desirable that in future a generic `QgsTopologyLayer` layer
+type be introduced which specialises in exposing topological data formats for display, analysis and
+editing in QGIS. (Eg GRASS datasets, topojson, PostGIS topology tables,...).
+
+When this support is added to QGIS, the `QgsProcessingParameterNetworkSource` could gain direct
+support for loading existing networks directly from `QgsTopologyLayer` sources.
 
 ## Risks
 
