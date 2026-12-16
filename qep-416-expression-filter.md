@@ -10,7 +10,7 @@
 
 # Summary
 
-An expression filter similar to the query builder, accessible via *Layer > Filter*, where the entire layer can be filtered using expressions. You can choose between one of the filters. This enables us to filter all types of vector layers according to QGIS expressions and use elements such as variables, custom functions and more.
+An expression filter similar to the query builder, accessible via *Layer > Filter*, where the entire layer can be filtered using QGIS expressions. You can choose between one of the filters. This enables us to filter all types of vector layers according to QGIS expressions and use elements such as variables, custom functions and more.
 
 # Proposed Solution
 
@@ -26,9 +26,9 @@ When "QGIS Expression" is chosen, you will see the expression builder where you 
 
 ![expression-gui](images/qep416/expression-gui.png)
 
-This would include at global scope and project scope. But we must be aware that with this the provider will need access to the project. Additionally, we need to be careful when accessing the project from a background thread.
+This would include at global scope for the moment only.
 
-We won't offer the combination of both. Even though it would be technically possible, it seems fairly fault-prone and hard to use. Making the choice between provider side filter or QGIS expression filter mutually exclusive will lead to a more user-friendly experience. (If a user wants to combine a provider side filter with qgis expression filtering, they have other options like setting a rule-based renderer on the layer to apply a qgis expression filter at render time only.)
+We won't offer the combination of both filters. Even though it would be technically possible, it seems fairly fault-prone and hard to use. Making the choice between provider side filter or QGIS expression filter mutually exclusive will lead to a more user-friendly experience. (If a user wants to combine a provider side filter with qgis expression filtering, they have other options like setting a rule-based renderer on the layer to apply a qgis expression filter at render time only.)
 
 ## Backend
 
