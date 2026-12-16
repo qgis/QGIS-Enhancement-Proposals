@@ -60,7 +60,7 @@ QgsPostgresFeatureIterator::QgsPostgresFeatureIterator( QgsPostgresFeatureSource
 
 ```
 
-`combineFilterExpression` merges the expression with the existing filter epression using `AND`. The `combineFilterExpression` should be extended by a parameter `bool outer = false` which we set to `true` to place the `subsetExpression` before the `filterExpression` (becoming the outer filter). This is due to short-circuit evaluation (returning directly when the first expression is `false`) and the assumption that the `subsetExpression` is generally less complex than the `filterExpression`. Of course, this is not always the case. Perhaps a cost-calculator would make sense, but this is not part of this enhancement.
+`combineFilterExpression` merges the expression with the existing filter epression using `AND`. The `combineFilterExpression` should be extended by a parameter `bool outer = false` which we set to `true` to place the `subsetExpression` before the `filterExpression` or even better we create a separate method like `prependFilterExpression` for that. This is due to short-circuit evaluation (returning directly when the first expression is `false`) and the assumption that the `subsetExpression` is generally less complex than the `filterExpression`. Of course, this is not always the case. Perhaps a cost-calculator would make sense, but this is not part of this enhancement.
 
 Also, it needs to set the filter type to `Expression` because the filter expression will not be evaluated on the client side otherwise.
 
