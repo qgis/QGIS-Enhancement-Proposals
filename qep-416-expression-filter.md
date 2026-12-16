@@ -10,7 +10,7 @@
 
 # Summary
 
-An expression filter similar to the query builder, accessible via *Layer > Filter*, where the entire layer can be filtered using QGIS expressions. You can choose between one of the filters. This enables us to filter all types of vector layers according to QGIS expressions and use elements such as variables, custom functions and more.
+An expression filter similar to the query builder, accessible via *Layer > Filter*, where the entire layer can be filtered using QGIS expressions. You can choose between the filter types (WHERE clause or QGIS expression). This enables us to filter all types of vector layers according to QGIS expressions and use elements such as variables, custom functions and more.
 
 # Proposed Solution
 
